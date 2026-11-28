@@ -10,7 +10,7 @@ const MAPTILER_STYLE_URL = `https://api.maptiler.com/maps/01a0eaed-547f-7e52-a4b
 const MARKER_ICON_BASE_URL =
   "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-";
 const GEOSAMPA_URL = "https://novogeosampa.prefeitura.sp.gov.br/";
-const ORS_DIRECTIONS_URL = "https://api.openrouteservice.org/v2/directions/foot-walking";
+const ORS_DIRECTIONS_URL = "https://api.heigit.org/openrouteservice/v2/directions/foot-walking";
 const GOOGLE_MAPS_URL = "https://www.google.com/maps/dir/";
 const GOOGLE_MAPS_SEARCH_URL = "https://www.google.com/maps/search/";
 const APP_URL = "https://brunocaimar.github.io/feiralivresampa/";
