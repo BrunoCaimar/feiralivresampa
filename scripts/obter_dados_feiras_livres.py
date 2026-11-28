@@ -12,7 +12,6 @@ from config import (
     nome_arquivo_saida,
     output_srid_wgs84,
     pasta_destino_saida,
-    url_geosampa_download,
     url_geosampa_geoserver,
 )
 
@@ -32,29 +31,39 @@ logging.basicConfig(
 
 
 def obter_dados_feiras_livres():
-    payload = {
-        "url": f"{url_geosampa_geoserver}?"
-        + "service=WFS"
-        + "&version=1.1.0"
-        + "&request=GetFeature"
-        + "&typeName=geoportal:equipamento_feira_livre_v2"
-        + "&outputFormat=application/json"
-        + f"&srsName={output_srid_wgs84}",
-        "filename": nome_arquivo_saida,
-        "layerId": feira_livre_layer_id,
-        "format": "geojson",
+    url_get = url_geosampa_geoserver
+    params = {
+        "service": "WFS",
+        "version": "1.1.0",
+        "request": "GetFeature",
+        "typeName": feira_livre_layer_id,
+        "outputFormat": "application/json",
+        "srsName": output_srid_wgs84,
     }
 
     logging.info("-" * 80)
-    logging.info(f"Requisitando os dados das feiras livres... {url_geosampa_download}")
-    logging.info(f"Payload: {payload}")
-    response = requests.post(
-        url_geosampa_download, headers={}, json=payload, timeout=30
+    logging.info(f"Requisitando os dados das feiras livres... {url_get}")
+    logging.info(f"Parâmetros: {params}")
+
+    response = requests.get(
+        url_get,
+        params=params,
+        timeout=30,
     )
     logging.info(f"HTTP Status Code: {response.status_code}")
     response.raise_for_status()
 
-    json_data = response.json()
+    try:
+        json_data = response.json()
+    except requests.exceptions.JSONDecodeError:
+        logging.exception(
+            "Falha ao decodificar a resposta JSON. URL: %s, status HTTP: %s",
+            response.url,
+            response.status_code,
+        )
+        logging.error("Conteúdo da resposta: %s", response.text)
+        raise
+
     for feature in json_data["features"]:
         properties = feature.get("properties")
         if not isinstance(properties, dict):
