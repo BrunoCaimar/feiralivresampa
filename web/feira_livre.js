@@ -124,53 +124,15 @@ geolocateControl.on("error", async (e) => {
 });
 
 map.on("load", async () => {
-  console.log("Map loaded. Triggering geolocation...");
-  console.log("Map style:", map.getStyle());
-  console.log("Map layers:", map.getStyle().layers);
+  console.debug("Map loaded. Triggering geolocation...");
+  console.debug("Map style:", map.getStyle());
+  console.debug("Map layers:", map.getStyle().layers);
 
   try {
     limiteMunicipioComBuffer = await carregarLimiteMunicipio();
   } catch (error) {
     console.error("Não foi possível carregar o limite do município.", error);
   }
-
-  const icons = [
-    {
-      id: "icon-red",
-      color: "#cb2b3e",
-      url: `${MARKER_ICON_BASE_URL}red.png`,
-    },
-    {
-      id: "icon-blue",
-      color: "#2a81cb",
-      url: `${MARKER_ICON_BASE_URL}blue.png`,
-    },
-    {
-      id: "icon-green",
-      color: "#4CAF50",
-      url: `${MARKER_ICON_BASE_URL}green.png`,
-    },
-    {
-      id: "icon-gold",
-      color: "#FFD700",
-      url: `${MARKER_ICON_BASE_URL}gold.png`,
-    },
-    {
-      id: "icon-violet",
-      color: "#9932CC",
-      url: `${MARKER_ICON_BASE_URL}violet.png`,
-    },
-    {
-      id: "icon-yellow",
-      color: "#FFD700",
-      url: `${MARKER_ICON_BASE_URL}yellow.png`,
-    },
-    {
-      id: "icon-grey",
-      color: "#808080",
-      url: `${MARKER_ICON_BASE_URL}grey.png`,
-    },
-  ];
 
   function createSvgImage(svgString, width = 32, height = 32) {
     return new Promise((resolve, reject) => {
@@ -219,6 +181,44 @@ map.on("load", async () => {
 </svg>`;
   }
 
+  const icons = [
+    {
+      id: "icon-red",
+      color: "#cb2b3e",
+      url: `${MARKER_ICON_BASE_URL}red.png`,
+    },
+    {
+      id: "icon-blue",
+      color: "#2a81cb",
+      url: `${MARKER_ICON_BASE_URL}blue.png`,
+    },
+    {
+      id: "icon-green",
+      color: "#4CAF50",
+      url: `${MARKER_ICON_BASE_URL}green.png`,
+    },
+    {
+      id: "icon-orange",
+      color: "#CB8427",
+      url: `${MARKER_ICON_BASE_URL}orange.png`,
+    },
+    {
+      id: "icon-violet",
+      color: "#9932CC",
+      url: `${MARKER_ICON_BASE_URL}violet.png`,
+    },
+    {
+      id: "icon-yellow",
+      color: "#FFD700",
+      url: `${MARKER_ICON_BASE_URL}yellow.png`,
+    },
+    {
+      id: "icon-grey",
+      color: "#808080",
+      url: `${MARKER_ICON_BASE_URL}grey.png`,
+    },
+  ];
+
   for (const icon of icons) {
     try {
       const svgStringWithColor = getTentSvgString(icon.color);
@@ -247,7 +247,7 @@ map.on("load", async () => {
     data: GEOJSON_FEIRA_LIVRE_URL,
   });
 
-  console.log("feira-livre-source", feira_livre_source);
+  console.debug("feira-livre-source", feira_livre_source);
 
   map.addLayer({
     id: "feira-livre-layer",
@@ -266,7 +266,7 @@ map.on("load", async () => {
         "SEXTA-FEIRA",
         "icon-green",
         "QUINTA-FEIRA",
-        "icon-gold",
+        "icon-orange",
         "QUARTA-FEIRA",
         "icon-violet",
         "TERCA-FEIRA",
@@ -290,7 +290,7 @@ map.on("load", async () => {
     },
   });
 
-  console.log("Map layers", map.getStyle().layers[90], map);
+  console.debug("Map layers", map.getStyle().layers[90], map);
 
   startGeolocation();
   setupInteractions();
@@ -306,7 +306,7 @@ map.on("load", async () => {
 });
 
 function startGeolocation() {
-  console.log("Setting up geolocation functionality...", geolocateControl);
+  console.debug("Setting up geolocation functionality...", geolocateControl);
 
   geolocateControl.on("geolocate", async (e) => {
     const location = [e.coords.longitude, e.coords.latitude];
@@ -334,7 +334,7 @@ function startGeolocation() {
     localizacaoForaMunicipio = false;
     userLocation = location;
     map.easeTo({ center: location, zoom: 14 });
-    console.log("User location obtained:", userLocation);
+    console.debug("User location obtained:", userLocation);
   });
 }
 
@@ -432,7 +432,7 @@ function setupInteractions() {
   const selectAllLabel = document.getElementById("legend-select-all-label");
   const shouldShowLegendInitially = window.innerHeight > 700;
 
-  console.info(
+  console.debug(
     "Viewport height:",
     window.innerHeight,
     "Show legend initially:",
@@ -650,7 +650,7 @@ function setupInteractions() {
       map.getSource("route-line").setData({ type: "FeatureCollection", features: [] });
     }
 
-    console.log("User location:", userLocation);
+    console.debug("User location:", userLocation);
     if (userLocation) {
       const googleMapsUrl = new URL(GOOGLE_MAPS_URL);
       googleMapsUrl.searchParams.set("api", "1");
