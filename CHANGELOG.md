@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.6] - 2026-12-04
+
+- Ajuste cores ícones
+
 ## [0.0.5] - 2026-11-17
 
 - Ajuste botão compartilhar - Agora é possível compartilhar com whatsapp e email.
